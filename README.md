@@ -14,7 +14,7 @@ https://hhhtms-cmd.github.io/real-demand-daily/
 - `archive.html` 日期索引：全部日期 + 当天一句话总结，点进当天完整简报
 - `YYYY-MM-DD.html` 每日简报页：内按三板块分节（All-In 仅有新期那天出现拆解内容）
 - 根目录 `index.html`：按浏览器语言/上次选择自动跳转，顶部语言切换器切换时保持在同一页
-- `assets/style.css` / `assets/app.js`：全站共用样式与留言翻译逻辑
+- `assets/style.css` / `assets/app.js`：全站共用样式与锚点兜底逻辑
 
 ## 每日新增一期（4 种语言都要同步更新）
 
@@ -36,20 +36,14 @@ https://hhhtms-cmd.github.io/real-demand-daily/
 2. `issues.py` 每期 `summary/items/leaders/allin` 补该语言译文。
 3. 根目录跳转页 supported 列表由 `LANGS` 自动生成，重新生成并推送即可。
 
-## 留言（Giscus）开通步骤
+## 留言区
 
-留言区占位已在每期页底部。真正生效需要仓库管理员手动三步：
-
-1. 仓库 Settings → General → Features 勾选 **Discussions**。
-2. 安装 giscus app 并授权本仓库：https://github.com/apps/giscus
-3. 到 https://giscus.app 选本仓库、分类 Announcements、映射 pathname，
-   把生成的 script 替换每期页里 `.giscus-placeholder` 占位 div
-   （`data-lang` 按页面语言，`data-mapping="pathname"`，各语言同日留言分开）。
-
-留言翻译：Giscus 在跨域 iframe 内，页面 JS 读不到其内容，
-故留言区上方提供粘贴翻译框——优先浏览器内置 Translator API，
-不可用时打开 Google Translate。后续升级路径：自建评论后端或
-用 GitHub Discussions API 拉取留言后在页面内直接翻译。
+留言区（Giscus 占位 + 粘贴翻译框）已于 2026-12-12 按 Zoe 要求从所有页面移除，
+app.js 中翻译相关代码已清理，锚点 JS 兜底保留。以后想恢复：
+在 build.py 的 issue_body() 末尾加回 comments section（UI 文案 comments/comment_note/
+translate 等仍在 data.py），仓库 Settings 开 Discussions、安装 giscus app 后
+把占位 div 换成 giscus.app 生成的 script（data-mapping="pathname"，data-lang 按页面语言）；
+翻译框恢复时在 app.js 加回粘贴翻译逻辑（Translator API 优先、Google Translate 兜底）。
 
 ## 邮箱订阅
 
