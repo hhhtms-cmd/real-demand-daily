@@ -1,0 +1,27 @@
+:root{--bg:#fdfcf8;--fg:#1a1a18;--muted:#6b675f;--line:#ddd6c9;--accent:#b3392e;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#ece7db;--muted:#a39c8d;--line:#37332b;--accent:#e0685c;--card:#1e1c18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);line-height:1.75;
+font-family:Georgia,"Noto Serif SC","Source Han Serif SC","Songti SC",serif}
+html[lang=ja] body{font-family:Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+.masthead{text-align:center;padding:36px 0 14px;border-bottom:3px double var(--fg)}
+.logo{font-size:2.1rem;font-weight:700;letter-spacing:.04em;color:var(--fg);text-decoration:none}
+.tag{color:var(--muted);margin:8px 0 0;font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;padding:10px 0}
+nav.langs{border-bottom:1px solid var(--line);font-size:.9rem}
+nav a{color:var(--muted);text-decoration:none}nav a.on{color:var(--accent);font-weight:700}
+nav.sections{border-bottom:1px solid var(--line);font-weight:600}
+h1{font-size:1.6rem}h2.sec{border-top:2px solid var(--fg);padding-top:14px;margin-top:36px;font-size:1.25rem}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 20px 14px;margin:16px 0}
+article h3{margin-bottom:6px}.summary{font-size:1.08rem;color:var(--muted)}
+.src,.note{color:var(--muted);font-size:.92rem}
+ul.index{list-style:none;padding:0}ul.index li{border-bottom:1px solid var(--line)}
+ul.index a{display:flex;gap:16px;padding:14px 4px;color:var(--fg);text-decoration:none}
+ul.index time{font-weight:700;white-space:nowrap;color:var(--accent)}
+.subscribe,.comments{border-top:2px solid var(--fg);margin-top:40px;padding-top:10px}
+input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+button{margin-top:10px;padding:10px 22px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+.giscus-placeholder{border:1px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--muted)}
+.tr-output{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;display:none}
+footer{color:var(--muted);font-size:.88rem;padding:36px 20px 48px;text-align:center}
