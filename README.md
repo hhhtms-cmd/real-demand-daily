@@ -10,9 +10,9 @@ https://hhhtms-cmd.github.io/real-demand-daily/
 - `index.html` 首页：最新一期完整简报 + 最近日期索引
 - `opportunities.html` 板块一「AI 创业前沿」：每日 Top 3，大白话真/伪需求判断，按日期倒序
 - `leaders.html` 板块二「AI 大佬动态」：领军人物观点/趋势 + 我们的见解，每日最多 3 条
-- `allin.html` 板块三「All-In Podcast 周更拆解」：四人观点与分歧分析，每周一期
+- `allin.html` 板块三「All-In Podcast 拆解」：四人观点与分歧分析，每周一期；列表只列有新一期拆解的日期，无更新的日期不出现、不写「本期无新一期」占位（Zoe 2026-12-13）
 - `archive.html` 日期索引：全部日期 + 当天一句话总结，点进当天完整简报
-- `YYYY-MM-DD.html` 每日简报页：内按三板块分节（All-In 仅有新期那天出现拆解内容）
+- `YYYY-MM-DD.html` 每日简报页：内按三板块分节（All-In Podcast 仅有新期那天出现该节，无新期整节不显示、不占位置）
 - 根目录 `index.html`：按浏览器语言/上次选择自动跳转，顶部语言切换器切换时保持在同一页
 - `assets/style.css` / `assets/app.js`：全站共用样式与锚点兜底逻辑
 
@@ -54,7 +54,7 @@ translate 等仍在 data.py），仓库 Settings 开 Discussions、安装 giscus
 ## 板块锚点规则（2026-12-12 Zoe 反馈后定）
 
 当日简报页三板块小节带稳定锚点 id，4 语言一致：
-AI 创业前沿 `id="opportunities"`、AI 大佬动态 `id="leaders"`、All-In 拆解 `id="allin"`。
+AI 创业前沿 `id="opportunities"`、AI 大佬动态 `id="leaders"`、All-In Podcast 拆解 `id="allin"`。
 板块列表页条目链接必须带对应锚点（如 leaders.html 条目 → `2026-12-12.html#leaders`），
 点进去直接落到该板块，不要从页首开始；日期索引点整期可到页首。
 新增一期时由 build.py 自动生成锚点与带锚点链接，不要手改生成后的 HTML。
