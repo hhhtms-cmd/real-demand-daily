@@ -1,27 +1,270 @@
-:root{--bg:#fdfcf8;--fg:#1a1a18;--muted:#6b675f;--line:#ddd6c9;--accent:#b3392e;--card:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#161512;--fg:#ece7db;--muted:#a39c8d;--line:#37332b;--accent:#e0685c;--card:#1e1c18}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);line-height:1.75;
-font-family:Georgia,"Noto Serif SC","Source Han Serif SC","Songti SC",serif}
-html[lang=ja] body{font-family:Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
-header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
-.masthead{text-align:center;padding:36px 0 14px;border-bottom:3px double var(--fg)}
-.logo{font-size:2.1rem;font-weight:700;letter-spacing:.04em;color:var(--fg);text-decoration:none}
-.tag{color:var(--muted);margin:8px 0 0;font-size:.95rem}
-nav{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;padding:10px 0}
-nav.langs{border-bottom:1px solid var(--line);font-size:.9rem}
-nav a{color:var(--muted);text-decoration:none}nav a.on{color:var(--accent);font-weight:700}
-nav.sections{border-bottom:1px solid var(--line);font-weight:600}
-h1{font-size:1.6rem}h2.sec{border-top:2px solid var(--fg);padding-top:14px;margin-top:36px;font-size:1.25rem}
-article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 20px 14px;margin:16px 0}
-article h3{margin-bottom:6px}.summary{font-size:1.08rem;color:var(--muted)}
-.src,.note{color:var(--muted);font-size:.92rem}
-ul.index{list-style:none;padding:0}ul.index li{border-bottom:1px solid var(--line)}
-ul.index a{display:flex;gap:16px;padding:14px 4px;color:var(--fg);text-decoration:none}
-ul.index time{font-weight:700;white-space:nowrap;color:var(--accent)}
-.subscribe,.comments{border-top:2px solid var(--fg);margin-top:40px;padding-top:10px}
-input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
-button{margin-top:10px;padding:10px 22px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
-button:disabled{opacity:.55;cursor:default}
-.giscus-placeholder{border:1px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--muted)}
-.tr-output{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;display:none}
-footer{color:var(--muted);font-size:.88rem;padding:36px 20px 48px;text-align:center}
+/* 真需求日报 · Real Demand Daily
+   文艺刊物风：米白纸色 / 墨色 / 朱砂印章 / 哑金细线 */
+:root{
+  --paper:#f7f2e7;          /* 米白纸色 */
+  --paper-2:#f1e9d8;        /* 稍深的纸色（输入框等） */
+  --ink:#2b2620;            /* 墨色 */
+  --ink-soft:#4a4238;
+  --muted:#8a7d68;          /* 灰褐 */
+  --line:#ddd0b8;           /* 哑金细线（浅） */
+  --gold:#a98c54;           /* 哑金 */
+  --gold-deep:#8c7140;
+  --seal:#b03a2a;           /* 朱砂 */
+  --seal-soft:rgba(176,58,42,.06);
+  --grey-seal:#6f6a60;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --paper:#1a1712;
+    --paper-2:#221e17;
+    --ink:#ece2cd;
+    --ink-soft:#d8cbb0;
+    --muted:#9a8c72;
+    --line:#3d362a;
+    --gold:#b49b5f;
+    --gold-deep:#c9ae72;
+    --seal:#d96a57;
+    --seal-soft:rgba(217,106,87,.08);
+    --grey-seal:#a49c8d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(169,140,84,.10), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(120,100,60,.016) 0 1px, transparent 1px 4px),
+    var(--paper);
+  color:var(--ink);
+  font-family:"EB Garamond",Georgia,"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+  font-size:17.5px;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+html[lang=ja] body{
+  font-family:"EB Garamond",Georgia,"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  line-height:2.0;
+}
+::selection{background:rgba(176,58,42,.18)}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
+
+header,main,footer{max-width:700px;margin:0 auto;padding:0 24px}
+
+/* ---------- 刊头 masthead ---------- */
+header{padding-top:18px}
+.eyebrow{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:10px;border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere;
+}
+.eyebrow .est{white-space:nowrap}
+.masthead{text-align:center;padding:38px 0 8px}
+.logo-line{display:flex;justify-content:center;align-items:center;gap:18px}
+.logo{
+  font-size:clamp(2.6rem,9vw,4rem);font-weight:900;line-height:1.15;
+  letter-spacing:.14em;text-indent:.14em;color:var(--ink);text-decoration:none;
+}
+html[lang=en] .logo,html[lang=es] .logo,html[lang=fr] .logo,html[lang=de] .logo{
+  font-family:"Playfair Display","EB Garamond",Georgia,serif;
+  font-weight:700;letter-spacing:.02em;text-indent:0;font-size:clamp(2.2rem,8vw,3.4rem);
+}
+.seal{
+  flex:none;width:44px;height:44px;display:grid;place-items:center;
+  background:var(--seal);color:#f7f2e7;border-radius:4px;
+  font-size:1.45rem;font-weight:900;line-height:1;
+  transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 2px rgba(247,242,231,.55), inset 0 0 0 4px var(--seal);
+  font-family:"Noto Serif SC","Songti SC",serif;
+}
+.tag{
+  margin:16px auto 0;max-width:34em;color:var(--ink-soft);
+  font-size:1rem;font-style:italic;line-height:1.75;
+}
+html[lang=zh] .tag,html[lang=ja] .tag{font-style:normal;letter-spacing:.04em}
+.masthead-rule{margin-top:26px;border-top:3px solid var(--ink);position:relative}
+.masthead-rule::after{content:"";display:block;margin-top:3px;border-top:1px solid var(--ink)}
+
+/* ---------- 导航 ---------- */
+nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline}
+nav.langs{gap:4px 18px;padding:12px 0 4px;font-size:.82rem;letter-spacing:.08em}
+nav.langs a{color:var(--muted);text-decoration:none;padding:2px 1px;border-bottom:1px solid transparent}
+nav.langs a:hover{color:var(--seal)}
+nav.langs a.on{color:var(--seal);border-bottom-color:var(--seal)}
+nav.sections{gap:6px 26px;padding:12px 0 16px;border-bottom:1px solid var(--line)}
+nav.sections a{
+  color:var(--ink-soft);text-decoration:none;font-size:.95rem;letter-spacing:.18em;
+  padding-bottom:3px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;
+}
+html[lang=en] nav.sections a,html[lang=es] nav.sections a,
+html[lang=fr] nav.sections a,html[lang=de] nav.sections a{
+  letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;
+}
+nav.sections a:hover{color:var(--seal);border-bottom-color:var(--gold)}
+
+/* ---------- 正文排版 ---------- */
+main{padding-top:14px;padding-bottom:8px}
+main p{margin:.9em 0;text-align:justify;hyphens:auto;overflow-wrap:break-word}
+html[lang=zh] main p,html[lang=ja] main p{text-align:justify}
+h1{
+  font-size:2rem;font-weight:900;letter-spacing:.06em;line-height:1.3;
+  margin:34px 0 6px;text-align:center;
+}
+html[lang=en] h1,html[lang=es] h1,html[lang=fr] h1,html[lang=de] h1{
+  font-family:"Playfair Display","EB Garamond",Georgia,serif;font-weight:700;letter-spacing:.01em;
+}
+.issue-kicker{
+  text-align:center;color:var(--seal);font-size:.8rem;letter-spacing:.42em;
+  text-indent:.42em;text-transform:uppercase;margin:30px 0 0;
+}
+.summary{
+  max-width:36em;margin:20px auto 8px;color:var(--ink-soft);
+  font-size:1.12rem;line-height:1.95;text-align:justify;
+}
+.summary::first-letter{
+  float:left;font-size:3.1em;line-height:.92;padding:4px 12px 0 0;
+  font-weight:900;color:var(--seal);
+}
+html[lang=en] .summary::first-letter,html[lang=es] .summary::first-letter,
+html[lang=fr] .summary::first-letter,html[lang=de] .summary::first-letter{
+  font-family:"Playfair Display",Georgia,serif;font-weight:700;
+}
+
+/* 板块标题：小字拉开字距 + 两侧细线 */
+h2.sec{
+  display:flex;align-items:center;gap:18px;
+  margin:52px 0 6px;font-size:.92rem;font-weight:700;
+  letter-spacing:.38em;text-indent:.1em;color:var(--ink);white-space:nowrap;
+}
+html[lang=en] h2.sec,html[lang=es] h2.sec,html[lang=fr] h2.sec,html[lang=de] h2.sec{
+  text-transform:uppercase;letter-spacing:.26em;font-size:.85rem;white-space:normal;
+}
+h2.sec::before,h2.sec::after{content:"";flex:1;border-top:1px solid var(--gold);opacity:.65}
+h2.sec .diamond{color:var(--seal);font-size:.6rem;letter-spacing:0}
+
+/* 文章：细线分隔的目录式排版，无卡片 */
+article{padding:26px 2px 20px;border-bottom:1px solid var(--line)}
+article:last-of-type{border-bottom:none}
+article h3{
+  margin:0 0 12px;font-size:1.42rem;font-weight:900;line-height:1.45;letter-spacing:.02em;
+  overflow-wrap:break-word;
+}
+html[lang=en] article h3,html[lang=es] article h3,html[lang=fr] article h3,html[lang=de] article h3{
+  font-family:"Playfair Display","EB Garamond",Georgia,serif;font-weight:700;
+}
+.lab{
+  display:block;font-size:.78rem;font-weight:700;letter-spacing:.3em;
+  color:var(--gold-deep);margin-bottom:2px;text-transform:uppercase;
+}
+html[lang=zh] .lab,html[lang=ja] .lab{text-transform:none}
+.src,.note{color:var(--muted);font-size:.92rem;line-height:1.8}
+.note{font-style:italic}
+html[lang=zh] .note,html[lang=ja] .note{font-style:normal}
+
+/* 真 / 伪 / 待验证：朱砂小印章 */
+.verdict-row{display:flex;align-items:flex-start;gap:14px}
+.stamp{
+  flex:none;margin-top:7px;padding:3px 9px 4px;
+  border:1.5px solid var(--seal);border-radius:3px;color:var(--seal);
+  background:var(--seal-soft);
+  font-size:.85rem;font-weight:900;letter-spacing:.22em;text-indent:.1em;line-height:1.5;
+  transform:rotate(-2deg);white-space:nowrap;
+}
+html[lang=en] .stamp,html[lang=es] .stamp,html[lang=fr] .stamp,html[lang=de] .stamp{
+  letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;padding-top:5px;
+}
+.stamp.fake{border-color:var(--grey-seal);color:var(--grey-seal);background:transparent}
+.stamp.pending{border-color:var(--gold);color:var(--gold-deep);background:rgba(169,140,84,.07)}
+
+/* ---------- 日期索引 / 目录列表 ---------- */
+ul.index{list-style:none;margin:10px 0 0;padding:0}
+ul.index li{border-bottom:1px solid var(--line)}
+ul.index a{
+  display:flex;gap:22px;align-items:baseline;padding:18px 4px;
+  color:var(--ink);text-decoration:none;transition:padding-left .2s;
+}
+ul.index a:hover{padding-left:12px}
+ul.index a:hover span{color:var(--seal)}
+ul.index time{
+  flex:none;color:var(--seal);font-size:.92rem;font-weight:700;
+  letter-spacing:.12em;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+ul.index span{color:var(--ink-soft);font-style:italic;line-height:1.75;overflow-wrap:break-word}
+html[lang=zh] ul.index span,html[lang=ja] ul.index span{font-style:normal}
+.read-link{text-align:center;margin:26px 0 0}
+.read-link a{
+  color:var(--seal);text-decoration:none;letter-spacing:.24em;font-size:.92rem;
+  border-bottom:1px solid var(--gold);padding-bottom:3px;
+}
+
+/* ---------- 订阅 / 留言 ---------- */
+.subscribe,.comments{margin-top:56px;padding-top:8px;border-top:3px double var(--ink)}
+.subscribe h2,.comments h2{
+  font-size:1.05rem;font-weight:900;letter-spacing:.34em;margin:18px 0 8px;
+}
+html[lang=en] .subscribe h2,html[lang=en] .comments h2,
+html[lang=es] .subscribe h2,html[lang=es] .comments h2,
+html[lang=fr] .subscribe h2,html[lang=fr] .comments h2,
+html[lang=de] .subscribe h2,html[lang=de] .comments h2{
+  text-transform:uppercase;letter-spacing:.24em;font-size:.92rem;
+}
+.subscribe form{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+input,textarea{
+  flex:1 1 260px;width:100%;padding:12px 14px;
+  border:1px solid var(--line);border-radius:2px;background:var(--paper-2);
+  color:var(--ink);font:inherit;font-size:1rem;line-height:1.6;
+}
+input::placeholder,textarea::placeholder{color:var(--muted);font-style:italic}
+button{
+  padding:12px 30px;border:1px solid var(--ink);border-radius:2px;
+  background:var(--ink);color:var(--paper);font:inherit;font-size:.92rem;
+  letter-spacing:.26em;text-indent:.1em;cursor:pointer;transition:background .2s,border-color .2s;
+}
+button:hover:not(:disabled){background:var(--seal);border-color:var(--seal)}
+button:disabled{opacity:.45;cursor:default}
+.giscus-placeholder{
+  margin:18px 0;padding:34px 20px;text-align:center;color:var(--muted);
+  border:1px solid var(--line);outline:1px solid var(--line);outline-offset:4px;
+  letter-spacing:.2em;font-size:.92rem;
+}
+.translator{margin-top:30px}
+.translator h3{font-size:.95rem;letter-spacing:.3em;margin:0 0 6px;font-weight:900}
+.translator button{margin-top:12px}
+.tr-output{
+  white-space:pre-wrap;background:var(--paper-2);border-left:3px solid var(--gold);
+  padding:14px 18px;display:none;line-height:1.85;
+}
+
+/* ---------- 页脚 ---------- */
+footer{
+  margin-top:64px;padding:26px 24px 54px;text-align:center;
+  color:var(--muted);font-size:.88rem;line-height:1.9;
+  border-top:1px solid var(--line);
+}
+footer::before{
+  content:"❦";display:block;color:var(--gold);font-size:1.1rem;margin-bottom:14px;
+}
+
+/* ---------- 移动端 ---------- */
+@media(max-width:560px){
+  body{font-size:16.5px;line-height:1.85}
+  header,main,footer{padding-left:18px;padding-right:18px}
+  .eyebrow{letter-spacing:.2em;font-size:.66rem}
+  .masthead{padding-top:28px}
+  .logo-line{gap:12px}
+  .seal{width:36px;height:36px;font-size:1.2rem}
+  .tag{font-size:.95rem}
+  nav.sections{gap:6px 18px}
+  nav.sections a{letter-spacing:.1em}
+  h2.sec{letter-spacing:.24em;gap:12px}
+  article h3{font-size:1.28rem}
+  ul.index a{gap:14px;padding:15px 2px}
+  ul.index time{font-size:.85rem}
+  .summary::first-letter{font-size:2.7em}
+  .verdict-row{gap:10px}
+  button{width:100%}
+  .subscribe form{flex-direction:column}
+}
