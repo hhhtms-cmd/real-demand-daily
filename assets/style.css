@@ -1,41 +1,24 @@
 /* 真需求日报 · Real Demand Daily
-   日系文艺：奶油白 / 抹茶绿 / 原木色（京都小书店） */
+   日系文艺：纯白底 / 原木陶土 / 深灰墨字（不跟随系统深色，始终白底） */
 :root{
-  --paper:#faf6ee;          /* 奶油白 */
-  --paper-2:#f3ecdd;        /* 稍深的奶油（输入框等） */
-  --ink:#3a4038;            /* 深灰墨绿 */
-  --ink-soft:#565b4e;
-  --muted:#8f927f;          /* 灰绿褐 */
-  --line:#e2d4ba;           /* 原木细线（浅） */
+  color-scheme:light;
+  --paper:#ffffff;          /* 纯白 */
+  --paper-2:#f7f5f1;        /* 极淡中性暖灰（输入框等，无绿调） */
+  --ink:#2b2b2b;            /* 深灰墨字 */
+  --ink-soft:#55524c;
+  --muted:#8a867e;
+  --line:#e6e0d4;           /* 原木细线（浅） */
   --gold:#b08968;           /* 原木色 */
   --gold-deep:#96714f;      /* 深原木/陶土棕 */
-  --seal:#6f8261;           /* 抹茶绿 */
-  --seal-soft:rgba(111,130,97,.09);
-  --grey-seal:#8a8d80;
-}
-@media(prefers-color-scheme:dark){
-  :root{
-    --paper:#2e362c;        /* 深灰绿 */
-    --paper-2:#37402f;
-    --ink:#f2ebd9;          /* 奶油字 */
-    --ink-soft:#ddd6bf;
-    --muted:#a9b39a;
-    --line:#4a5546;
-    --gold:#c4a27e;
-    --gold-deep:#d3b48f;
-    --seal:#a8be97;         /* 浅抹茶 */
-    --seal-soft:rgba(168,190,151,.12);
-    --grey-seal:#b0b3a4;
-  }
+  --seal:#a85b3f;           /* 陶土红（小印章点缀） */
+  --seal-soft:rgba(168,91,63,.07);
+  --grey-seal:#8d8a84;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:
-    radial-gradient(1200px 600px at 50% -10%, rgba(138,154,123,.14), transparent 60%),
-    repeating-linear-gradient(0deg, rgba(122,139,111,.02) 0 1px, transparent 1px 4px),
-    var(--paper);
+  background:var(--paper);
   color:var(--ink);
   font-family:"EB Garamond",Georgia,"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
   font-size:17.5px;
@@ -47,7 +30,7 @@ html[lang=ja] body{
   font-family:"EB Garamond",Georgia,"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
   line-height:2.0;
 }
-::selection{background:rgba(138,154,123,.28)}
+::selection{background:rgba(176,137,104,.25)}
 a{color:inherit}
 :focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
 
@@ -74,10 +57,10 @@ html[lang=en] .logo,html[lang=es] .logo,html[lang=fr] .logo,html[lang=de] .logo{
 }
 .seal{
   flex:none;width:44px;height:44px;display:grid;place-items:center;
-  background:var(--seal);color:#faf6ee;border-radius:4px;
+  background:var(--seal);color:#ffffff;border-radius:4px;
   font-size:1.45rem;font-weight:900;line-height:1;
   transform:rotate(-3deg);
-  box-shadow:inset 0 0 0 2px rgba(250,246,238,.55), inset 0 0 0 4px var(--seal);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.55), inset 0 0 0 4px var(--seal);
   font-family:"Noto Serif SC","Songti SC",serif;
 }
 .tag{
