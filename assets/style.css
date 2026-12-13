@@ -117,7 +117,7 @@ html[lang=fr] .summary::first-letter,html[lang=de] .summary::first-letter{
 }
 
 /* 板块标题：小字拉开字距 + 两侧细线 */
-h2.sec{
+h2.sec{scroll-margin-top:24px;
   display:flex;align-items:center;gap:18px;
   margin:52px 0 6px;font-size:.92rem;font-weight:700;
   letter-spacing:.38em;text-indent:.1em;color:var(--ink);white-space:nowrap;

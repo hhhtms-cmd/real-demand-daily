@@ -56,3 +56,11 @@ https://hhhtms-cmd.github.io/real-demand-daily/
 订阅框已于 2026-12-12 按 Zoe 要求从所有页面移除。以后想恢复：
 在 build.py 的 shell() 模板 </main> 前加回订阅 section（UI 文案 subscribe/sub_note 等仍在 data.py），
 选定服务（如 Beehiiv/Substack）后把表单 action 换成其订阅端点即可。
+
+## 板块锚点规则（2026-12-12 Zoe 反馈后定）
+
+当日简报页三板块小节带稳定锚点 id，4 语言一致：
+AI 创业前沿 `id="opportunities"`、AI 大佬动态 `id="leaders"`、All-In 拆解 `id="allin"`。
+板块列表页条目链接必须带对应锚点（如 leaders.html 条目 → `2026-12-12.html#leaders`），
+点进去直接落到该板块，不要从页首开始；日期索引点整期可到页首。
+新增一期时由 build.py 自动生成锚点与带锚点链接，不要手改生成后的 HTML。
