@@ -251,3 +251,7 @@ footer::before{
   button{width:100%}
   .subscribe form{flex-direction:column}
 }
+
+/* 总览页 all.html：期与期之间清晰分隔，日期标题锚点落点不被遮挡（2026-12-16） */
+.all-issue{margin-top:56px;padding-top:8px;border-top:3px double var(--gold)}
+.all-issue h1{scroll-margin-top:24px}
